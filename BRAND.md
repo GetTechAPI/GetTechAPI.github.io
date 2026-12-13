@@ -34,6 +34,23 @@ Each ratio is the contrast against white. Text needs 4.5:1 or more.
 | Teal 50 | `#E7F7F4` | n/a | At most one tinted band per page |
 | White | `#FFFFFF` | n/a | Page background |
 
+### Dark theme
+
+The site follows the system theme, and the header toggle overrides it (the choice is saved in the browser). Ratios are contrast against the dark background.
+
+| Role | Hex | Contrast |
+| --- | --- | --- |
+| Background | `#11171C` | n/a |
+| Text | `#E6EBEF` | 15.0:1 |
+| Secondary text | `#C3CCD4` | 11.1:1 |
+| Muted text | `#9AA6B1` | 7.3:1 |
+| Rules | `#2A343D` | n/a |
+| Links | `#2EC4AE` | 8.3:1 |
+| Link hover | `#5FD6C3` | 10.2:1 |
+| Tinted band | `#0F2724` | n/a |
+
+Teal 500 stays the accent in both themes.
+
 ## Type
 
 IBM Plex Sans is for words. IBM Plex Mono is for figures, collection names and branch names. Both are under the SIL Open Font License and are loaded from Google Fonts.
