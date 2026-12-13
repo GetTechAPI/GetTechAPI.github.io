@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import { release, collections, projects, org } from '../data/site';
+
+const fmt = (n: number) => n.toLocaleString('en-US');
+const words: Record<number, string> = { 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine' };
+const share = ((release.verified / release.records) * 100).toFixed(1);
+---
+
+<Base
+  title="GTA Foundation"
+  description="GTA Foundation (Get Tech API) keeps device specifications free, structured and versioned, served as a static REST API."
+>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="GTA, Get Tech API Foundation, home">
+        <svg class="brand-mark" viewBox="2.7 0.5 135 41" aria-hidden="true">
+          <path class="ink" d="M49.6 0.5H23A20.3 20.5 0 0 0 23 41.5H49V18H24.2L19.6 25.5H39.8V32.5H23A11 11.75 0 0 1 23 9H44.4Z" />
+          <path class="ink" d="M55.3 0.5H95.4L89.8 9H76V41.5H66.9V9H49.7Z" />
+          <path class="accent" d="M108.9 0.8H115.4L137.7 41.5H128.3L112.1 11.9L94.8 41.5H85.4Z" />
+          <path class="accent" d="M107.1 29H117.1L112.1 39Z" />
+        </svg>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-name" aria-hidden="true"><span>Get Tech API</span><span>Foundation</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#data">Data</a>
+        <a href="#contribute">Contribute</a>
+        <a href={org}>GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap row">
+        <div class="hero-text">
+          <h1>Open data for every device.</h1>
+          <p class="lead">
+            GTA Foundation (Get Tech API) keeps device specifications free, structured and versioned.
+            Every record is plain JSON, checked by a validator, and served as a static REST API that
+            anyone can query without a key.
+          </p>
+          <p class="links">
+            <a href="https://gettechapi.github.io/TechAPI/">Browse the API</a>
+            <a href={org}>GitHub</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="section figures">
+      <div class="wrap">
+        <div class="figure-row">
+          <div class="figure">
+            <div class="value">{fmt(release.records)}</div>
+            <div class="what">records</div>
+          </div>
+          <div class="figure">
+            <div class="value">{fmt(release.verified)}</div>
+            <div class="what">verified, {share}% of all records</div>
+          </div>
+          <div class="figure">
+            <div class="value">{collections.length}</div>
+            <div class="what">collections</div>
+          </div>
+        </div>
+        <p class="asof">As of the {release.date} release.</p>
+      </div>
+    </section>
+
+    <section class="section collections">
+      <div class="wrap row">
+        <div class="label"><h2>Collections</h2></div>
+        <div class="body">
+          <p>One JSON file per record, grouped by kind of product. Each record cites at least one source.</p>
+          <ul>
+            {collections.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects">
+      <div class="wrap row">
+        <div class="label">
+          <h2>Projects</h2>
+          <p class="note">{words[projects.length] ?? projects.length} repositories on GitHub.</p>
+        </div>
+        <div class="body project-list">
+          {projects.map((p) => (
+            <div class="project">
+              <a class="name" href={`${org}/${p.name}`}>{p.name}</a>
+              <span class="role">{p.role}</span>
+              <span class="branch">{p.branch}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section status">
+      <div class="wrap row">
+        <div class="label"><h2>Status</h2></div>
+        <div class="body">
+          <p>The dataset is in maintenance. It changes when a new product appears or an error is reported.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="section involved">
+      <div class="wrap row">
+        <div class="label"><h2>Get involved</h2></div>
+        <div class="body ways">
+          <div>
+            <h3>Report a wrong record</h3>
+            <p>Missing or wrong data goes through the issue forms in TechAPI.</p>
+            <p class="go"><a href={`${org}/TechAPI/issues/new/choose`}>Open an issue</a></p>
+          </div>
+          <div>
+            <h3>Contribute</h3>
+            <p>Branches, commit titles and sources are the same in every repository.</p>
+            <p class="go"><a href={`${org}/.github/blob/main/CONTRIBUTING.md`}>Read the guide</a></p>
+          </div>
+          <div>
+            <h3>Report a vulnerability</h3>
+            <p>Report it privately through the repository's Security tab.</p>
+            <p class="go"><a href={`${org}/.github/blob/main/SECURITY.md`}>Security policy</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><strong>GTA Foundation</strong>, short for Get Tech API.</span>
+      <span>Data under CC BY-SA 4.0. Code under MIT. <a href={org}>GitHub</a></span>
+    </div>
+  </footer>
+</Base>
