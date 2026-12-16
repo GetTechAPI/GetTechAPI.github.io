@@ -1,0 +1,6 @@
+# gettechapi.github.io: every site of the GetTechAPI organisation is served
+# under this host, so this is the one robots.txt crawlers read for all of them.
+User-agent: *
+Allow: /
+
+Sitemap: https://gettechapi.github.io/TechAPI/sitemap.xml

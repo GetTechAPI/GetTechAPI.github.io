@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { release, collections, projects, org } from '../data/site';
+import { loadStats, api, projects, org } from '../data/site';
 
+// Read at build time; the script at the end refreshes the figures in the browser.
+const stats = await loadStats();
 const fmt = (n: number) => n.toLocaleString('en-US');
 const words: Record<number, string> = { 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine' };
-const share = ((release.verified / release.records) * 100).toFixed(1);
+const share = ((stats.verified / stats.records) * 100).toFixed(1);
+const releaseUrl = (tag: string) => `${org}/TechAPI/releases/tag/${tag}`;
 ---
 
 <Base
@@ -54,19 +57,21 @@ const share = ((release.verified / release.records) * 100).toFixed(1);
       <div class="wrap">
         <div class="figure-row">
           <div class="figure">
-            <div class="value">{fmt(release.records)}</div>
+            <div class="value" data-stat="records">{fmt(stats.records)}</div>
             <div class="what">records</div>
           </div>
           <div class="figure">
-            <div class="value">{fmt(release.verified)}</div>
-            <div class="what">verified, {share}% of all records</div>
+            <div class="value" data-stat="verified">{fmt(stats.verified)}</div>
+            <div class="what">verified, <span data-stat="share">{share}</span>% of all records</div>
           </div>
           <div class="figure">
-            <div class="value">{collections.length}</div>
+            <div class="value" data-stat="collections">{stats.collections.length}</div>
             <div class="what">collections</div>
           </div>
         </div>
-        <p class="asof">As of the {release.date} release.</p>
+        <p class="asof">
+          As of the <a data-stat="release" href={releaseUrl(stats.dataVersion)}>{stats.dataVersion}</a> release.
+        </p>
       </div>
     </section>
 
@@ -76,7 +81,7 @@ const share = ((release.verified / release.records) * 100).toFixed(1);
         <div class="body">
           <p>One JSON file per record, grouped by kind of product. Each record cites at least one source.</p>
           <ul>
-            {collections.map((c) => <li>{c}</li>)}
+            {stats.collections.map((c) => <li>{c}</li>)}
           </ul>
         </div>
       </div>
@@ -139,4 +144,29 @@ const share = ((release.verified / release.records) * 100).toFixed(1);
       <span>Data under CC BY-SA 4.0. Code under MIT. <a href={org}>GitHub</a></span>
     </div>
   </footer>
+
+  <script is:inline define:vars={{ api, org }}>
+    // Refresh the figures from the live API, so they stay current between deploys.
+    (async () => {
+      try {
+        const get = async (path) => {
+          const res = await fetch(`${api}/${path}`);
+          if (!res.ok) throw new Error(res.status);
+          return res.json();
+        };
+        const [manifest, verification] = await Promise.all([get('index.json'), get('verification.json')]);
+        const records = Object.values(manifest.collections).reduce((sum, c) => sum + c.count, 0);
+        const verified = verification.totals.verified;
+        const set = (name, text) => document.querySelectorAll(`[data-stat="${name}"]`).forEach((el) => (el.textContent = text));
+        set('records', records.toLocaleString('en-US'));
+        set('verified', verified.toLocaleString('en-US'));
+        set('share', ((verified / records) * 100).toFixed(1));
+        set('collections', String(Object.keys(manifest.collections).length));
+        set('release', manifest.data_version);
+        document.querySelectorAll('[data-stat="release"]').forEach((el) => (el.href = `${org}/TechAPI/releases/tag/${manifest.data_version}`));
+      } catch {
+        // Keep the figures from the build.
+      }
+    })();
+  </script>
 </Base>
