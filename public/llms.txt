@@ -1,0 +1,18 @@
+# GTA Foundation (Get Tech API)
+
+> GTA Foundation keeps device specifications free, structured and versioned.
+> Every record is plain JSON with at least one cited source, checked by a validator.
+> The data is served as static REST APIs under gettechapi.github.io: no key, no sign-up; please cache what you fetch.
+
+## Data sites
+
+- [TechAPI](https://gettechapi.github.io/TechAPI/llms.txt): hardware, software and website records (CPUs, GPUs, SoCs, phones, laptops and more)
+- [game-catalog](https://gettechapi.github.io/game-catalog/llms.txt): video game records
+- [cpu-engineering-samples](https://gettechapi.github.io/cpu-engineering-samples/llms.txt): engineering-sample CPUs
+
+## More
+
+- [Source code and data](https://github.com/GetTechAPI)
+- [Contributing guide](https://github.com/GetTechAPI/.github/blob/main/CONTRIBUTING.md)
+
+Data is CC BY-SA 4.0; code is MIT.
